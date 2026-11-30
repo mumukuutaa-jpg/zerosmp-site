@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ZeroSMP | Season 2 Coming Soon</title>
   <meta name="description" content="ZeroSMP is a Minecraft survival server. Season 2 is coming soon.">
-  <meta name="theme-color" content="#07060b">
+  <meta name="theme-color" content="#000000">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%91%91%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,38 +16,52 @@
 
 <canvas id="bg" aria-hidden="true"></canvas>
 
-<!-- NAV -->
+<!-- TOP BAR -->
 <header class="nav" id="nav">
-  <div class="container nav__inner">
+  <div class="nav__inner">
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
     <a href="#top" class="brand" aria-label="ZeroSMP home">
       <span class="brand__zero">Zero</span><span class="brand__smp">SMP</span>
     </a>
-    <nav class="nav__links" id="navLinks" aria-label="Primary">
-      <a href="#about">About</a>
-      <a href="#season2">Season 2</a>
-      <a href="#timeline">Roadmap</a>
-      <a href="#rules">Rules</a>
-      <a href="#faq">FAQ</a>
-      <a href="#notify" class="btn btn--sm btn--ghost">Get Notified</a>
-    </nav>
     <div class="nav__right">
       <span class="badge">S2 SOON</span>
-      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
-        <span></span><span></span><span></span>
-      </button>
+      <a href="#notify" class="btn btn--primary btn--sm">Notify Me</a>
     </div>
   </div>
 </header>
 
+<!-- SIDE DRAWER -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="navLinks" aria-label="Primary">
+  <div class="drawer__head">
+    <span class="brand"><span class="brand__zero">Zero</span><span class="brand__smp">SMP</span></span>
+    <button class="drawer__close" id="drawerClose" aria-label="Close menu">&times;</button>
+  </div>
+  <nav class="drawer__menu">
+    <a href="#top">&#127968; Home</a>
+    <a href="#about">&#8505;&#65039; About</a>
+    <a href="#season2">&#10024; Season 2</a>
+    <a href="#timeline">&#128507; Roadmap</a>
+    <a href="#rules">&#9878;&#65039; Rules</a>
+    <a href="#faq">&#10067; FAQ</a>
+    <a href="#notify">&#128276; Get Notified</a>
+  </nav>
+  <div class="drawer__foot">
+    <span class="drawer__label">Server</span>
+    <code id="drawerIp">play.yourserver.net</code>
+  </div>
+</aside>
+
 <main id="top">
 
-<!-- HERO -->
+<!-- HERO / ANNOUNCEMENT -->
 <section class="hero">
   <div class="container hero__inner">
-    <p class="eyebrow reveal">Minecraft Survival &middot; Java &amp; Bedrock</p>
-    <h1 class="logo reveal">
-      <span class="logo__zero" data-text="Zero">Zero</span><span class="logo__smp" data-text="SMP">SMP</span>
-    </h1>
+    <div class="hero__logo reveal">
+      <span class="logo__zero">Zero</span><span class="logo__smp">SMP</span>
+    </div>
     <div class="season-tag reveal">
       <span class="pulse"></span> Season 2 &mdash; Coming Soon
     </div>
@@ -81,7 +95,23 @@
       <a href="#season2" class="btn btn--ghost btn--lg">See What's New</a>
     </div>
   </div>
-  <a href="#about" class="scroll-hint" aria-label="Scroll down">&#8964;</a>
+</section>
+
+<!-- NEWS POST -->
+<section class="section section--tight">
+  <div class="container container--narrow">
+    <article class="post reveal">
+      <header class="post__head">
+        <span class="post__tag">Announcement</span>
+        <span class="post__meta">Season 2 &middot; Staff Team</span>
+      </header>
+      <h2 class="post__title">Season 2 is almost here</h2>
+      <p>The world is being rebuilt from scratch. New biomes, new dungeons, and a fresh economy are in the works. Sign up below and we'll tell you the moment the doors open.</p>
+      <footer class="post__foot">
+        <a href="#season2" class="post__link">Read what's new &rarr;</a>
+      </footer>
+    </article>
+  </div>
 </section>
 
 <!-- ABOUT -->
@@ -113,7 +143,7 @@
   </div>
 </section>
 
-<!-- SEASON 2 FEATURES (filterable) -->
+<!-- SEASON 2 FEATURES -->
 <section class="section section--alt" id="season2">
   <div class="container">
     <header class="section__head reveal">
@@ -162,7 +192,7 @@
   </div>
 </section>
 
-<!-- ROADMAP / TIMELINE -->
+<!-- ROADMAP -->
 <section class="section" id="timeline">
   <div class="container">
     <header class="section__head reveal">
@@ -198,7 +228,7 @@
       <h2>Core <span class="accent">Rules</span></h2>
       <p class="sub">Keep it fair. Keep it fun.</p>
     </header>
-    <div class="accordion reveal" id="rulesAcc">
+    <div class="accordion reveal">
       <details open>
         <summary>Be respectful</summary>
         <p>No harassment, hate speech, or toxicity toward other players or staff.</p>
@@ -233,7 +263,7 @@
       </details>
       <details>
         <summary>Will my Season 1 progress carry over?</summary>
-        <p>No. Each season is a fresh world. That's the point. Top players will earn bragging rights and rewards for the next chapter.</p>
+        <p>No. Each season is a fresh world. Top players will earn bragging rights and rewards for the next chapter.</p>
       </details>
       <details>
         <summary>Can I be whitelisted early?</summary>
@@ -280,4 +310,4 @@
 <script src="js/background.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
-</html>
+          </html>
