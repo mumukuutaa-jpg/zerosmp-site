@@ -7,7 +7,7 @@
 
   // ---------- CONFIG ----------
   const CONFIG = {
-    serverIp: 'play.yourserver.net',          // <- your real server address
+    serverIp: 'play.yourserver.net',           // <- your real server address
     season2Launch: '2027-01-01T00:00:00+06:00', // Season 2 launch: 1 January 2027, midnight Dhaka time (UTC+6)
     signupEndpoint: '',                        // <- e.g. a Formspree / Google Forms / your API URL. Leave '' to store locally.
     typedPhrases: [
@@ -52,15 +52,20 @@
   window.addEventListener('scroll', onScrollNav, { passive: true });
   onScrollNav();
 
+  const overlay = $('#overlay');
+  const drawerClose = $('#drawerClose');
   function setMenu(open) {
     if (!burger || !links) return;
     burger.classList.toggle('is-open', open);
     links.classList.toggle('is-open', open);
+    if (overlay) overlay.classList.toggle('is-open', open);
     burger.setAttribute('aria-expanded', String(open));
     burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   }
   if (burger) burger.addEventListener('click', () => setMenu(!links.classList.contains('is-open')));
   $$('#navLinks a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  if (drawerClose) drawerClose.addEventListener('click', () => setMenu(false));
+  if (overlay) overlay.addEventListener('click', () => setMenu(false));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
   // Highlight the nav link for the section currently in view
@@ -102,8 +107,12 @@
 
   // ---------- Copy IP ----------
   const ipEl = $('#serverIp');
+  const drawerIpEl = $('#drawerIp');
   const copyBtn = $('#copyIp');
-  if (ipEl && CONFIG.serverIp) ipEl.textContent = CONFIG.serverIp;
+  if (CONFIG.serverIp) {
+    if (ipEl) ipEl.textContent = CONFIG.serverIp;
+    if (drawerIpEl) drawerIpEl.textContent = CONFIG.serverIp;
+  }
 
   async function copyText(text) {
     try {
@@ -263,6 +272,4 @@
       }
     });
   }
-
-  // ---------- Hover glow on nav CTA etc. handled by CSS ----------
 })();
