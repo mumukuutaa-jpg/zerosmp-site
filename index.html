@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZeroSMP | Season 2 Coming Soon</title>
+  <meta name="description" content="ZeroSMP is a Minecraft survival server. Season 2 is coming soon.">
+  <meta name="theme-color" content="#07060b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%91%91%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a href="#top" class="brand" aria-label="ZeroSMP home">
+      <span class="brand__zero">Zero</span><span class="brand__smp">SMP</span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#season2">Season 2</a>
+      <a href="#timeline">Roadmap</a>
+      <a href="#rules">Rules</a>
+      <a href="#faq">FAQ</a>
+      <a href="#notify" class="btn btn--sm btn--ghost">Get Notified</a>
+    </nav>
+    <div class="nav__right">
+      <span class="badge">S2 SOON</span>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero__inner">
+    <p class="eyebrow reveal">Minecraft Survival &middot; Java &amp; Bedrock</p>
+    <h1 class="logo reveal">
+      <span class="logo__zero" data-text="Zero">Zero</span><span class="logo__smp" data-text="SMP">SMP</span>
+    </h1>
+    <div class="season-tag reveal">
+      <span class="pulse"></span> Season 2 &mdash; Coming Soon
+    </div>
+    <p class="tagline reveal">
+      <span id="typed"></span><span class="caret">|</span>
+    </p>
+
+    <div class="ip-card reveal">
+      <div class="ip-card__label">Server Address</div>
+      <div class="ip-card__row">
+        <code id="serverIp">play.yourserver.net</code>
+        <button class="btn btn--primary" id="copyIp" type="button">
+          <span class="btn__text">Copy IP</span>
+        </button>
+      </div>
+      <div class="ip-card__meta">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="statusText">Offline until Season 2 launches</span>
+      </div>
+    </div>
+
+    <div class="countdown reveal" id="countdown" aria-live="polite" aria-label="Time until Season 2">
+      <div class="cd"><span id="cdD">--</span><small>Days</small></div>
+      <div class="cd"><span id="cdH">--</span><small>Hours</small></div>
+      <div class="cd"><span id="cdM">--</span><small>Minutes</small></div>
+      <div class="cd"><span id="cdS">--</span><small>Seconds</small></div>
+    </div>
+
+    <div class="hero__cta reveal">
+      <a href="#notify" class="btn btn--primary btn--lg">Get Notified</a>
+      <a href="#season2" class="btn btn--ghost btn--lg">See What's New</a>
+    </div>
+  </div>
+  <a href="#about" class="scroll-hint" aria-label="Scroll down">&#8964;</a>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="container">
+    <header class="section__head reveal">
+      <p class="eyebrow">About the server</p>
+      <h2>What is <span class="accent">ZeroSMP</span>?</h2>
+      <p class="sub">A survival multiplayer world where every season starts from zero.</p>
+    </header>
+
+    <div class="grid grid--3">
+      <article class="card tilt reveal">
+        <div class="card__icon">&#9876;&#65039;</div>
+        <h3>Hardcore-Lite Survival</h3>
+        <p>Tougher mobs, scarcer resources, and real consequences for every mistake.</p>
+      </article>
+      <article class="card tilt reveal">
+        <div class="card__icon">&#127968;</div>
+        <h3>Build Your Empire</h3>
+        <p>Claim land, form alliances, and create the most impressive base on the server.</p>
+      </article>
+      <article class="card tilt reveal">
+        <div class="card__icon">&#127942;</div>
+        <h3>Seasonal Resets</h3>
+        <p>Each season wipes the map and crowns a new champion. Nobody keeps the throne forever.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SEASON 2 FEATURES (filterable) -->
+<section class="section section--alt" id="season2">
+  <div class="container">
+    <header class="section__head reveal">
+      <p class="eyebrow">Season 2</p>
+      <h2>Everything <span class="accent">New</span></h2>
+      <p class="sub">Filter the features by category.</p>
+    </header>
+
+    <div class="tabs reveal" role="tablist" aria-label="Feature categories">
+      <button class="tab is-active" role="tab" aria-selected="true" data-filter="all">All</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="gameplay">Gameplay</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="economy">Economy</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="community">Community</button>
+    </div>
+
+    <div class="grid grid--2" id="featureGrid">
+      <article class="card feature reveal" data-cat="gameplay">
+        <div class="card__icon">&#128506;&#65039;</div>
+        <div>
+          <h3>Brand-New Map</h3>
+          <p>A completely regenerated world with new biomes, dungeons, and hidden end-game locations.</p>
+        </div>
+      </article>
+      <article class="card feature reveal" data-cat="economy">
+        <div class="card__icon">&#128176;</div>
+        <div>
+          <h3>Economy &amp; Shops</h3>
+          <p>Player-run shops, a trading hub, and a balanced economy designed to reward hard work.</p>
+        </div>
+      </article>
+      <article class="card feature reveal" data-cat="gameplay">
+        <div class="card__icon">&#128737;&#65039;</div>
+        <div>
+          <h3>Land Protection</h3>
+          <p>Claim chunks, protect your builds, and defend your territory from raiders.</p>
+        </div>
+      </article>
+      <article class="card feature reveal" data-cat="community">
+        <div class="card__icon">&#128101;</div>
+        <div>
+          <h3>Clans &amp; Events</h3>
+          <p>Team up with friends, join server-wide events, and battle for seasonal rewards.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP / TIMELINE -->
+<section class="section" id="timeline">
+  <div class="container">
+    <header class="section__head reveal">
+      <p class="eyebrow">Roadmap</p>
+      <h2>The Road to <span class="accent">Season 2</span></h2>
+    </header>
+    <ol class="timeline">
+      <li class="timeline__item reveal">
+        <span class="timeline__dot done"></span>
+        <div class="timeline__body"><h4>Season 1</h4><p>The first world. Lessons learned, champions crowned.</p></div>
+      </li>
+      <li class="timeline__item reveal">
+        <span class="timeline__dot"></span>
+        <div class="timeline__body"><h4>Map Regeneration</h4><p>New world generation, biomes, and structures are built and tested.</p></div>
+      </li>
+      <li class="timeline__item reveal">
+        <span class="timeline__dot"></span>
+        <div class="timeline__body"><h4>Closed Beta</h4><p>Invite-only testing for early members to break things before launch.</p></div>
+      </li>
+      <li class="timeline__item reveal">
+        <span class="timeline__dot"></span>
+        <div class="timeline__body"><h4>Season 2 Launch</h4><p>The server opens. The world starts from zero.</p></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- RULES -->
+<section class="section section--alt" id="rules">
+  <div class="container">
+    <header class="section__head reveal">
+      <p class="eyebrow">Community</p>
+      <h2>Core <span class="accent">Rules</span></h2>
+      <p class="sub">Keep it fair. Keep it fun.</p>
+    </header>
+    <div class="accordion reveal" id="rulesAcc">
+      <details open>
+        <summary>Be respectful</summary>
+        <p>No harassment, hate speech, or toxicity toward other players or staff.</p>
+      </details>
+      <details>
+        <summary>No cheating</summary>
+        <p>No hacked clients, x-ray, or exploits. Fair play is non-negotiable.</p>
+      </details>
+      <details>
+        <summary>Respect builds</summary>
+        <p>Don't grief, steal, or destroy claimed land. Report issues to staff.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="container container--narrow">
+    <header class="section__head reveal">
+      <p class="eyebrow">Questions</p>
+      <h2>Frequently <span class="accent">Asked</span></h2>
+    </header>
+    <div class="accordion reveal">
+      <details>
+        <summary>When does Season 2 start?</summary>
+        <p>The countdown at the top of the page shows our current target. Sign up below and we'll announce the exact launch the moment it's locked in.</p>
+      </details>
+      <details>
+        <summary>Is it Java or Bedrock?</summary>
+        <p>Java Edition is the main version. Bedrock details will be posted with the launch announcement.</p>
+      </details>
+      <details>
+        <summary>Will my Season 1 progress carry over?</summary>
+        <p>No. Each season is a fresh world. That's the point. Top players will earn bragging rights and rewards for the next chapter.</p>
+      </details>
+      <details>
+        <summary>Can I be whitelisted early?</summary>
+        <p>Early beta spots go to members who sign up here first. Keep an eye on your inbox.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNUP -->
+<section class="section section--notify" id="notify">
+  <div class="container container--narrow">
+    <div class="notify-card reveal">
+      <h2>Be the First to <span class="accent">Know</span></h2>
+      <p>Drop your email and we'll let you know the moment Season 2 goes live.</p>
+      <form id="signupForm" class="signup" novalidate>
+        <div class="field">
+          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="emailError">
+          <small class="field__error" id="emailError" role="alert"></small>
+        </div>
+        <button class="btn btn--primary btn--lg" type="submit">
+          <span class="btn__text">Notify Me</span>
+          <span class="btn__spinner" aria-hidden="true"></span>
+        </button>
+      </form>
+      <p class="thanks" id="thanks" role="status"></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="brand"><span class="brand__zero">Zero</span><span class="brand__smp">SMP</span></div>
+    <p>&copy; <span id="year"></span> ZeroSMP. Not affiliated with Mojang or Microsoft.</p>
+    <a href="#top" class="footer__top">Back to top &uarr;</a>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Back to top">&uarr;</button>
+<div class="toast-wrap" id="toasts" aria-live="polite"></div>
+
+<script src="js/background.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>
